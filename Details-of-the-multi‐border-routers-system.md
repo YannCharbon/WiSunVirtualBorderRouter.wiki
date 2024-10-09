@@ -1,3 +1,5 @@
+When it comes to deploying large Wi-SUN network, a set of new constraints become major issues, especially the network stability, the overall throughput and the reliability. This can partial be due to the fact that there is a single root for the mesh tree (RPL DAG root aka. Border router). Introducing additional border router within a single network can avoid critical bottlenecks by balancing the load within the network. 
+
 The below diagram shows the architecture of the multi-border router system that is implemented within this repository.
 
 ![Multi-BR-1](https://github.com/user-attachments/assets/5269057e-1f8a-4853-ad59-2a2cb079b474)
