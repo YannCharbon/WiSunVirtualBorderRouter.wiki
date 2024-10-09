@@ -1,0 +1,5 @@
+The below diagram shows the architecture of the multi-border router system that is implemented within this repository.
+
+![Multi-BR-1](https://github.com/user-attachments/assets/5269057e-1f8a-4853-ad59-2a2cb079b474)
+
+After investigating Nanostack, the simplest way to forward Wi-SUN packets over the backhaul network is to intercept them between the MAC and PHY layers. This is due to the fact that there is no centralized way to do it at higher level within the stack. Ideally, the packets should be intercepted at between layer 3 (routing) and 2 (MAC) because we need the routing (RPL) information to be included, but we don't need MAC specific information such as FHSS, timings, etc. The problem with doing so is that it implies to emulate a lot of state machines which can be quite complex. Emulating the PHY layer is much simpler because the data stream is centralized at one place and includes every informaiton required (routing, security, etc.). Based on this analysis, the implementation consists of a Wi-SUN over Ethernet tunnel.
