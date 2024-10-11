@@ -11,5 +11,15 @@ After investigating Nanostack, the simplest way to forward Wi-SUN packets over t
 
 The below diagram shows the architecture of the multi-border router system that is implemented within this repository.
 
-![Multi-BR-1](https://github.com/user-attachments/assets/5269057e-1f8a-4853-ad59-2a2cb079b474)
+![Multi-BR-1](https://github.com/user-attachments/assets/0af94d33-8815-468c-9711-a40ba467c356)
 
+The system is composed of three type of devices:
+- A real Wi-SUN border router which is called **Master Border Router (MBR)** which holds the DAG root, the whole DAG routing table, the authentication state of each node.
+- One or multiple **Secondary Border Routers** or **Backbone Node (BBN)** which consists of a standard Wi-SUN Router node which has an additional service to bridge the Wi-SUN packets to the backhaul network. This way there is no need to share any information between the MBR and the BBN as the BBN is seen as a normal Wi-SUN router by the MBR.
+- One or multiple standard **Wi-SUN router nodes (RN)**
+
+The multi-border router system is managed using four components:
+- A **discovery service** which is used by the BBNs to locate the MBR matching their Wi-SUN network name. If the MBR and all the BBNs are connected to the same LAN, this service is able to run in standalone mode using **Multicast DNS (mDNS)**. The MBR runs a server listening for mDNS request and replies to the BBNs which are running an mDNS client. Once this exchange is performed, both MBR and BBNs know their respective IP addresses.
+- A **PHY interceptor** which is inserted in-between the MAC layer and the real PHY radio driver. Based on the destination MAC address, the interceptor chooses to preempt the packet to transmit it over the backhaul network instead of the RF network. It should also filter out the duplicate packets (e.g. the same broadcast packets which are sent N times over N channel due to FHSS) because it is not necessary to send them more than once. So this component performs a minimal packet analysis before forwarding or intercepting the packet. The PHY interceptor is also responsible to re-inject a packet received on the backhaul network into the MAC layer.
+- A management service called **Wi-SUN Backhaul link service (WsBBLink)** which manages the discovery service, the PHY interceptor and more globally maintains the backhaul link and connection state. It is responsible to establish communication between a BBN and the MBR.
+- An optional **WAN discovery server** which is only necessary when the MBR and the BBN are not on the same LAN. This implies that mDNS cannot be used. This server must maintain a list of all the MBR and BBNs, their IP addresses and their associated Wi-SUN network name.
