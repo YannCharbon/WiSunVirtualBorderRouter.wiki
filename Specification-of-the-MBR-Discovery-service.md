@@ -25,3 +25,7 @@ Once the question has been sent, the client should wait for 3 seconds to receive
 ## Sequence diagram of an MBR discovery
 
 ![MBR-Discovery-service](https://github.com/user-attachments/assets/465a5b01-0431-45c0-b985-72013dff4853)
+
+# WAN compatible discovery service using external server
+
+The implementation of a WAN compatible discovery server is left free to the user. This should use a global routable server reachable by any MBR and BBN. Its IP address could be resolved using DNS. The MBR should advertise their information (Wi-SUN network name) to server which is responsible to store them along with their IP address. When a BBN want to know the IP address of its BBN, it asks the server for it and the server should lookup if it has the MBR entry for the corresponding Wi-SUN network name and reply the MBR information to the BBN. The should not store information about BBNs.
